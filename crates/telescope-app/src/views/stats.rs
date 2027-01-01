@@ -64,7 +64,7 @@ pub fn period_tooltip(period: StatsPeriod) -> String {
 /// Share of ISK destroyed out of all ISK involved, or `None` with no history.
 pub fn isk_efficiency(z: &ZkillStats) -> Option<f64> {
     let total = z.isk_destroyed + z.isk_lost;
-    (total > 0.).then(|| z.isk_destroyed / total)
+    (total > 0.).then_some(z.isk_destroyed / total)
 }
 
 /// One color per score part, in the order `danger_score` lists them.
